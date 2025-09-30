@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>W.A Game Zone — Recargas Blood Strike</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f1e;
+      --card:#141a2c;
+      --accent:#ff2e63;
+      --muted:#9ea7bd;
+      --radius:14px;
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui;}
+    body{margin:0;background:linear-gradient(180deg,#070c1a 0%,#0b1020 100%);color:#eef1f8;}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;}
+    .logo{
+      flex-shrink:0;
+      width:70px;height:70px;border-radius:50%;
+      background:radial-gradient(circle at top,#ff2e63,#43167a);
+      display:flex;align-items:center;justify-content:center;
+      font-family:"Orbitron",sans-serif;font-weight:700;font-size:18px;
+      color:#fff;text-align:center;box-shadow:0 0 18px rgba(255,46,99,0.6),0 0 30px rgba(67,22,122,0.4) inset;
+    }
+    h1{font-family:"Orbitron",sans-serif;margin:0;font-size:22px;color:#fff;}
+    p.lead{margin:0;font-size:13px;color:var(--muted);}
+    .lang-select select{
+      background:rgba(255,255,255,0.08);
+      border:none;
+      border-radius:8px;
+      color:#fff;
+      padding:6px 8px;
+      font-size:13px;
+    }
+    .content{display:grid;grid-template-columns:1fr 360px;gap:20px;}
+    @media(max-width:920px){.content{grid-template-columns:1fr}}
+    .catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(0,0,0,0.6);transition:.3s}
+    .card:hover{transform:translateY(-4px);}
+    .card .title{font-weight:600;font-size:15px;}
+    .card .desc{font-size:13px;color:var(--muted);margin:6px 0;}
+    .price{font-weight:700;font-size:18px;color:var(--accent);}
+    .buy-btn{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;color:white;font-weight:600;cursor:pointer;}
+    .card.selected{background:rgba(255,255,255,0.05);border:2px solid var(--accent);box-shadow:0 0 12px rgba(255,46,99,0.6);}
+    .side{background:var(--card);padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);}
+    .side h3{margin-top:0;}
+    label{display:block;font-size:13px;margin:10px 0 6px;color:var(--muted);}
+    input,select{width:100%;padding:10px;border-radius:10px;border:none;background:rgba(255,255,255,0.05);color:#fff;font-size:14px;}
+    input[type="file"]{padding:6px;background:transparent;}
+    .summary{margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);}
+    .row{display:flex;justify-content:space-between;margin:4px 0;}
+    .total{font-size:18px;font-weight:700;color:#fff;}
+    .cta{display:flex;gap:10px;margin-top:12px;}
+    button.primary{flex:1;background:var(--accent);border:none;padding:12px;border-radius:12px;color:white;font-weight:700;cursor:pointer;}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.2);padding:12px;border-radius:12px;color:var(--muted);cursor:pointer;}
+    footer{text-align:center;margin-top:20px;font-size:12px;color:var(--muted);}
+    .payinfo{margin-top:16px;font-size:13px;color:var(--muted);background:rgba(255,255,255,0.04);padding:10px;border-radius:10px;}
+    .pay-block{display:none;margin-top:10px;font-size:13px;background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="logo">⚡<br>W.A</div>
+        <div>
+          <h1 id="title">W.A Game Zone</h1>
+          <p class="lead" id="subtitle">Recargas oficiales de <b>Blood Strike</b> en bolívares — rápido, seguro y confiable ⚔️</p>
+        </div>
+      </div>
+      <div class="lang-select">
+        <select id="lang">
+          <option value="es" selected>🇻🇪 Español</option>
+          <option value="en">🇺🇸 English</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="content">
+      <main>
+        <section class="catalog" id="catalog"></section>
+      </main>
+
+      <aside class="side">
+        <h3 id="form-title">Formulario de compra</h3>
+
+        <form action="https://formspree.io/f/mrbyqrwz" method="POST" enctype="multipart/form-data">
+          <label id="lbl-player">ID del jugador</label>
+          <input id="player" name="player" type="text" placeholder="Tu ID de Blood Strike" required>
+
+          <label id="lbl-email">Correo electrónico (verificación)</label>
+          <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+
+          <label id="lbl-reference">Referencia de pago</label>
+          <input id="reference" name="reference" type="text" placeholder="Número de referencia" required>
+
+          <label id="lbl-package">Paquete</label>
+          <select id="package" name="package" required></select>
+
+          <label id="lbl-method">Método de pago</label>
+          <select id="method" name="method" required>
+            <option value="">— Seleccione —</option>
+            <option value="pago-movil">📲 Pago Móvil</option>
+            <option value="transferencia">🏦 Transferencia bancaria</option>
+          </select>
+
+          <div id="pay-movil" class="pay-block">
+            <b>Datos de Pago Móvil:</b><br>
+            Banco: Banco de Venezuela (0102)<br>
+            Teléfono: 0412-835-7650<br>
+            C.I: V-33.154.444
+          </div>
+
+          <div id="pay-trans" class="pay-block">
+            <b>Datos de Transferencia:</b><br>
+            Banco: Banco De Venezuela<br>
+            Cta: 01020650280000475839<br>
+            Titular: W.A Game Zone<br>
+            C.I: V-33.154.444
+          </div>
+
+          <div class="summary">
+            <div class="row"><div id="lbl-item">Artículo:</div><div id="s-item">—</div></div>
+            <div class="row"><div id="lbl-price">Precio:</div><div id="s-price">—</div></div>
+            <div class="row" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:8px;padding-top:6px;">
+              <div class="total" id="lbl-total">Total:</div>
+              <div class="total" id="s-total">—</div>
+            </div>
+          </div>
+
+          <div class="cta">
+            <button class="primary" type="submit" id="btn-generate">Generar pedido</button>
+            <button class="ghost" type="reset" id="btn-clear">Limpiar</button>
+          </div>
+        </form>
+
+        <div style="margin-top:16px;text-align:center;">
+          <a href="https://wa.me/584128357650" target="_blank" style="text-decoration:none;color:#25D366;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:22px;height:22px;">
+            <span id="support-text">Soporte técnico — Escríbenos</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <footer id="footer">⚡ W.A Game Zone — Recargas seguras en Venezuela ⚔️</footer>
+  </div>
+
+  <script>
+    const PRODUCTS = {
+      p1:{name:{es:"105 oro",en:"105 gold"},price:260,desc:{es:"Paquete básico",en:"Basic pack"}},
+      p2:{name:{es:"320 oro",en:"320 gold"},price:780,desc:{es:"Paquete intermedio",en:"Intermediate pack"}},
+      p3:{name:{es:"540 oro",en:"540 gold"},price:1300,desc:{es:"Jugador frecuente",en:"Frequent player"}},
+      p4:{name:{es:"1100 oro",en:"1100 gold"},price:2600,desc:{es:"Mejor relación",en:"Best value"}},
+      p5:{name:{es:"2260 oro",en:"2260 gold"},price:5200,desc:{es:"Paquete avanzado",en:"Advanced pack"}},
+      p6:{name:{es:"5800 oro",en:"5800 gold"},price:13000,desc:{es:"Mega pack",en:"Mega pack"}},
+    };
+
+    const TEXTS = {
+      es:{title:"W.A Game Zone",subtitle:"Recargas oficiales de <b>Blood Strike</b> en bolívares — rápido, seguro y confiable ⚔️",form:"Formulario de compra",player:"ID del jugador",email:"Correo electrónico (verificación)",ref:"Referencia de pago",pack:"Paquete",method:"Método de pago",item:"Artículo:",price:"Precio:",total:"Total:",gen:"Generar pedido",clear:"Limpiar",support:"Soporte técnico — Escríbenos",footer:"⚡ W.A Game Zone — Recargas seguras en Venezuela ⚔️"},
+      en:{title:"W.A Game Zone",subtitle:"Official <b>Blood Strike</b> top-ups in bolivars — fast, safe and reliable ⚔️",form:"Purchase Form",player:"Player ID",email:"Email (verification)",ref:"Payment reference",pack:"Package",method:"Payment method",item:"Item:",price:"Price:",total:"Total:",gen:"Generate order",clear:"Clear",support:"Technical support — Contact us",footer:"⚡ W.A Game Zone — Secure top-ups in Venezuela ⚔️"}
+    };
+
+    let currentLang="es";
+
+    function renderCatalog(){
+      const catalog=document.getElementById("catalog");
+      catalog.innerHTML="";
+      for(const id in PRODUCTS){
+        const p=PRODUCTS[id];
+        const article=document.createElement("article");
+        article.className="card";
+        article.dataset.id=id;
+        article.innerHTML=`
+          <div class="title">${p.name[currentLang]}</div>
+          <div class="desc">${p.desc[currentLang]}</div>
+          <div class="price">${format(p.price)}</div>
+          <button class="buy-btn" type="button" onclick="addToOrder('${id}')">${currentLang==="es"?"Comprar":"Buy"}</button>
+        `;
+        catalog.appendChild(article);
+      }
+      const sel=document.getElementById("package");
+      sel.innerHTML=`<option value="">— ${currentLang==="es"?"Selecciona":"Select"} —</option>`;
+      for(const id in PRODUCTS){
+        sel.innerHTML+=`<option value="${id}">${PRODUCTS[id].name[currentLang]} — ${format(PRODUCTS[id].price)}</option>`;
+      }
+    }
+
+    function changeLang(lang){
+      currentLang=lang;
+      const t=TEXTS[lang];
+      document.getElementById("title").innerHTML=t.title;
+      document.getElementById("subtitle").innerHTML=t.subtitle;
+      document.getElementById("form-title").textContent=t.form;
+      document.getElementById("lbl-player").textContent=t.player;
+      document.getElementById("lbl-email").textContent=t.email;
+      document.getElementById("lbl-reference").textContent=t.ref;
+      document.getElementById("lbl-package").textContent=t.pack;
+      document.getElementById("lbl-method").textContent=t.method;
+      document.getElementById("lbl-item").textContent=t.item;
+      document.getElementById("lbl-price").textContent=t.price;
+      document.getElementById("lbl-total").textContent=t.total;
+      document.getElementById("btn-generate").textContent=t.gen;
+      document.getElementById("btn-clear").textContent=t.clear;
+      document.getElementById("support-text").textContent=t.support;
+      document.getElementById("footer").textContent=t.footer;
+      renderCatalog();
+      updateSummary();
+    }
+
+    function format(n){
+      if(currentLang==="es") return n.toLocaleString("es-VE")+" Bs";
+      return "Bs"+n.toLocaleString("en-US");
+    }
+
+    function clearSelection(){document.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));}
+
+    function addToOrder(id){
+      document.getElementById("package").value=id;
+      updateSummary();
+      clearSelection();
+      document.querySelector(`.card[data-id="${id}"]`).classList.add("selected");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function updateSummary(){
+      clearSelection();
+      const id=document.getElementById("package").value;
+      if(!id){
+        document.getElementById("s-item").textContent="—";
+        document.getElementById("s-price").textContent="—";
+        document.getElementById("s-total").textContent="—";
+        return;
+      }
+      const p=PRODUCTS[id];
+      document.getElementById("s-item").textContent=p.name[currentLang];
+      document.getElementById("s-price").textContent=format(p.price);
+      document.getElementById("s-total").textContent=format(p.price);
+      const card=document.querySelector(`.card[data-id="${id}"]`);
+      if(card) card.classList.add("selected");
+    }
+
+    document.getElementById("package").addEventListener("change",updateSummary);
+
+    document.getElementById("method").addEventListener("change",e=>{
+      document.getElementById("pay-movil").style.display="none";
+      document.getElementById("pay-trans").style.display="none";
+      if(e.target.value==="pago-movil") document.getElementById("pay-movil").style.display="block";
+      if(e.target.value==="transferencia") document.getElementById("pay-trans").style.display="block";
+    });
+
+    document.getElementById("lang").addEventListener("change",e=>changeLang(e.target.value));
+
+    renderCatalog();
+    updateSummary();
+  </script>
+</body>
+</html>
